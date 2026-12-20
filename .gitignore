@@ -1,0 +1,18 @@
+# ============================================================
+# 隱私安全防護：所有本機真實帳本、金額、股數與私密報表絕不上傳 GitHub
+# ============================================================
+my_private_workspace/
+*.db
+*.db-*
+*.sqlite
+*.xlsx
+*.xlsm
+private_dashboard.html
+Migration_Reconciliation_Report.txt
+backups/
+_github_publish_stage/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
