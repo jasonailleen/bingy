@@ -86,7 +86,7 @@ def _find_base_nav(dates: List[str], navs: List[float], target_date: str, strict
     return navs[best_idx] if best_idx is not None else None
 
 
-def compute_period_bases(dates: List[str], navs: List[float]) -> Dict[str, Optional[float]]:
+def compute_period_bases(dates: List[str], navs: List[float], ref_date: Optional[str] = None) -> Dict[str, Optional[float]]:
     """
     計算標準機構口徑的期間基準淨值（供收盤與盤中即時試算共用）：
     - prev_close: 前一交易日收盤淨值
@@ -97,7 +97,7 @@ def compute_period_bases(dates: List[str], navs: List[float]) -> Dict[str, Optio
     """
     if not dates:
         return {}
-    last_dt = dt.date.fromisoformat(dates[-1])
+    last_dt = dt.date.fromisoformat(ref_date[:10]) if ref_date else dt.date.fromisoformat(dates[-1])
     prev_month_end = (last_dt.replace(day=1) - dt.timedelta(days=1)).isoformat()
     prev_year_end = dt.date(last_dt.year - 1, 12, 31).isoformat()
     one_year_ago = (last_dt - dt.timedelta(days=365)).isoformat()

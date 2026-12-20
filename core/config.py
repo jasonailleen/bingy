@@ -5,7 +5,7 @@ import re
 from typing import Dict, List
 
 APP_NAME = "Personal Portfolio Analytics Suite"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 BASE_CURRENCY = "TWD"
 FX_YAHOO_SYMBOL = "TWD=X"
 RISK_FREE_RATE = 0.015  # 年化無風險利率預設 1.5%（台灣口徑）

@@ -257,7 +257,8 @@ def apply_live_update(
     history = public_state["history"]
     dates = [h["date"] for h in history]
     navs = [float(h["nav"]) for h in history]
-    bases = compute_period_bases(dates, navs)
+    today_tw = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date().isoformat()
+    bases = compute_period_bases(dates, navs, ref_date=today_tw)
     last_eod_nav = navs[-1]
     last_fx = float(history[-1]["fx"])
 
