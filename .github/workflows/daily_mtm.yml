@@ -1,0 +1,70 @@
+name: Daily & Intraday Portfolio Mark-to-Market
+
+on:
+  schedule:
+    # 1) 台股盤中定時即時快照（週一至週五 10:00、12:00 台北時間 = UTC 02:00、04:00）
+    - cron: '0 2,4 * * 1-5'
+    # 2) 台股收盤後正式 EOD 更新（週一至週五 14:20 台北時間 = UTC 06:20）
+    - cron: '20 6 * * 1-5'
+    # 3) 美股盤中即時快照（週二至週六 00:00、02:00 台北時間 = UTC 16:00、18:00）
+    - cron: '0 16,18 * * 1-5'
+    # 4) 美股收盤後正式 EOD 更新（週二至週六 05:30 台北時間 = UTC 21:30）
+    - cron: '30 21 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '更新模式：eod（收盤正式估值）或 live（盤中即時試算）'
+        required: true
+        default: 'live'
+        type: choice
+        options:
+          - live
+          - eod
+
+permissions:
+  contents: write
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Determine update mode
+        id: mode_step
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "MODE=${{ github.event.inputs.mode }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "20 6 * * 1-5" ] || [ "${{ github.event.schedule }}" = "30 21 * * 1-5" ]; then
+            echo "MODE=eod" >> $GITHUB_OUTPUT
+          else
+            echo "MODE=live" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run cloud valuation update
+        run: |
+          python cloud/cloud_update.py --mode "${{ steps.mode_step.outputs.MODE }}" --state data/public_state.json --out-html docs/index.html
+
+      - name: Commit & Push sanitized dashboard
+        run: |
+          git config user.name "Portfolio Auto Bot"
+          git config user.email "portfolio-bot@users.noreply.github.com"
+          git add data/public_state.json docs/index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: auto update portfolio (${{ steps.mode_step.outputs.MODE }})"
+            git push
+          fi
