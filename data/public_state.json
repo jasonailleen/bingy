@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22 12:36:50 (UTC+8)",
-  "as_of_date": "2026-12-21",
+  "generated_at": "2026-12-22 15:34:38 (UTC+8)",
+  "as_of_date": "2026-12-22",
   "inception_date": "2023-09-22",
   "nav_anchor_date": "2026-12-18",
   "nav_anchor_value": 233.19638971416077,
@@ -14,8 +14,8 @@
       "region": "台灣",
       "asset_class": "大盤ETF",
       "norm_units": 1.5020157118,
-      "weight": 0.57887,
-      "last_price": 93.1500015258789,
+      "weight": 0.570199,
+      "last_price": 90.44999694824219,
       "last_fx": 1.0
     },
     {
@@ -26,9 +26,9 @@
       "region": "美國",
       "asset_class": "成長ETF",
       "norm_units": 0.0208011408,
-      "weight": 0.234204,
-      "last_price": 82.4000015258789,
-      "last_fx": 33.0260009765625
+      "weight": 0.240123,
+      "last_price": 83.05999755859375,
+      "last_fx": 33.11399841308594
     },
     {
       "symbol": "VGT",
@@ -38,9 +38,9 @@
       "region": "美國",
       "asset_class": "科技ETF",
       "norm_units": 0.0069337136,
-      "weight": 0.103326,
-      "last_price": 109.05999755859375,
-      "last_fx": 33.0260009765625
+      "weight": 0.105491,
+      "last_price": 109.47000122070312,
+      "last_fx": 33.11399841308594
     },
     {
       "symbol": "SMH",
@@ -50,9 +50,9 @@
       "region": "美國",
       "asset_class": "半導體ETF",
       "norm_units": 0.0013000713,
-      "weight": 0.0836,
-      "last_price": 470.6099853515625,
-      "last_fx": 33.0260009765625
+      "weight": 0.084187,
+      "last_price": 465.92999267578125,
+      "last_fx": 33.11399841308594
     }
   ],
   "unit_cash": [
@@ -66,7 +66,7 @@
       "currency": "USD",
       "norm_units": 0.0,
       "weight": 0.0,
-      "last_fx": 33.0260009765625
+      "last_fx": 33.11399841308594
     }
   ],
   "benchmarks_config": [
@@ -11837,15 +11837,22 @@
         "VOO": 181.04688399056093,
         "QQQ": 197.95691804447168
       }
+    },
+    {
+      "date": "2026-12-22",
+      "nav": 238.26297095887367,
+      "daily_ret": -0.014219968596781096,
+      "fx": 33.11399841308594,
+      "cash_weight": 0.0,
+      "price_contrib_pct": -0.015345884097308058,
+      "fx_contrib_pct": 0.001125915500526862,
+      "benchmarks": {
+        "0050.TW": 327.11351661529403,
+        "VT": 171.40400894877416,
+        "VOO": 181.10265034044127,
+        "QQQ": 198.01789305000383
+      }
     }
   ],
-  "live_snapshot": {
-    "updated_at": "2026-12-22 12:36:50 (UTC+8)",
-    "live_fx_usd": 33.085,
-    "live_nav_index": 238.47370226978018,
-    "live_day_ret": -0.013348096994378778,
-    "live_mtd_ret": -0.013219838287147012,
-    "live_ytd_ret": 0.25904870563391325,
-    "live_total_twr": 1.3847370226978017
-  }
+  "live_snapshot": null
 }
