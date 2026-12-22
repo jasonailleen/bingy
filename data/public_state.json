@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22 06:08:35 (UTC+8)",
+  "generated_at": "2026-12-22 10:37:05 (UTC+8)",
   "as_of_date": "2026-12-21",
   "inception_date": "2023-09-22",
   "nav_anchor_date": "2026-12-18",
@@ -11840,12 +11840,12 @@
     }
   ],
   "live_snapshot": {
-    "updated_at": "2026-12-22 02:36:01 (UTC+8)",
-    "live_fx_usd": 33.019,
-    "live_nav_index": 241.67892944452132,
-    "live_day_ret": -8.691363779178563e-05,
-    "live_mtd_ret": 4.3068942092938656e-05,
-    "live_ytd_ret": 0.27597106263684656,
-    "live_total_twr": 1.4167892944452132
+    "updated_at": "2026-12-22 10:37:05 (UTC+8)",
+    "live_fx_usd": 33.075,
+    "live_nav_index": 240.92110300821565,
+    "live_day_ret": -0.0032223155224117006,
+    "live_mtd_ret": -0.0030927405255772866,
+    "live_ytd_ret": 0.27197003281827814,
+    "live_total_twr": 1.4092110300821563
   }
 }
