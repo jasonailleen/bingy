@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-23 15:34:32 (UTC+8)",
+  "generated_at": "2026-12-24 00:39:36 (UTC+8)",
   "as_of_date": "2026-12-23",
   "inception_date": "2023-09-22",
   "nav_anchor_date": "2026-12-18",
@@ -11869,5 +11869,13 @@
       }
     }
   ],
-  "live_snapshot": null
+  "live_snapshot": {
+    "updated_at": "2026-12-24 00:39:36 (UTC+8)",
+    "live_fx_usd": 33.064,
+    "live_nav_index": 230.96019033529615,
+    "live_day_ret": -0.009641645616964123,
+    "live_mtd_ret": -0.044309993936066716,
+    "live_ytd_ret": 0.21938027517035086,
+    "live_total_twr": 1.3096019033529616
+  }
 }
