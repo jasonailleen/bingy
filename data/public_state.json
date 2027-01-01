@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2027-01-01 10:39:35 (UTC+8)",
+  "generated_at": "2027-01-01 12:45:22 (UTC+8)",
   "as_of_date": "2026-12-31",
   "inception_date": "2023-09-22",
   "nav_anchor_date": "2026-12-18",
@@ -11945,7 +11945,7 @@
     }
   ],
   "live_snapshot": {
-    "updated_at": "2027-01-01 10:39:35 (UTC+8)",
+    "updated_at": "2027-01-01 12:45:22 (UTC+8)",
     "live_fx_usd": 33.114,
     "live_nav_index": 235.4439011910908,
     "live_day_ret": -0.004141450559081883,
